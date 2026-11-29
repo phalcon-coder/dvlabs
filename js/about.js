@@ -39,46 +39,6 @@ addEventListener('pointermove',function(e){
   if(g){var r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}
 },{passive:true});
 
-/* ---------------- Team: render from js/team.js ---------------- */
-function safeHref(u){return/^(https?:|mailto:)/i.test(String(u||''))?u:null}
-function monogram(){
-  var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  s.setAttribute('class','mono');s.setAttribute('viewBox','196 253 632 560');
-  ['M 826,392 L 785,350 L 371,726 L 241,597 L 198,639 L 369,809 Z',
-   'M 333,256 L 608,255 L 690,338 L 690,394 L 610,468 L 610,361 L 577,328 L 414,328 L 413,470 L 335,471 Z',
-   'M 690,558 L 690,736 L 615,811 L 411,811 L 490,739 L 586,738 L 610,714 L 611,629 Z'
-  ].forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);s.appendChild(p)});
-  return s;
-}
-function renderTeam(){
-  var list=$('#team'),data=Array.isArray(window.TEAM)?window.TEAM.filter(function(m){return m&&m.name&&m.role}):[];
-  if(!list||!data.length)return;
-  var joinCard=$('.member-join',list);
-  $$('.member-slot',list).forEach(function(n){n.remove()});
-  data.forEach(function(m){
-    var li=document.createElement('li');li.className='member';
-    var shot=document.createElement('div');shot.className='shot';
-    if(m.photo){
-      var img=new Image();img.alt=m.name+', '+m.role;img.loading='lazy';img.decoding='async';img.width=640;img.height=800;
-      img.onerror=function(){img.remove();shot.insertBefore(monogram(),shot.firstChild)};
-      img.src=m.photo;shot.appendChild(img);
-    }else{shot.setAttribute('aria-hidden','true');shot.appendChild(monogram())}
-    var meta=document.createElement('div');meta.className='meta';
-    var h=document.createElement('h3');h.textContent=m.name;
-    var p=document.createElement('p');p.textContent=m.role;
-    meta.appendChild(h);meta.appendChild(p);
-    var ls=(m.links||[]).filter(function(l){return l&&l.label&&safeHref(l.href)});
-    if(ls.length){
-      var w=document.createElement('div');w.className='links';
-      ls.forEach(function(l){var a=document.createElement('a');a.href=l.href;a.textContent=l.label;a.rel='noopener';if(/^https?:/i.test(l.href))a.target='_blank';w.appendChild(a)});
-      meta.appendChild(w);
-    }
-    li.appendChild(shot);li.appendChild(meta);
-    list.insertBefore(li,joinCard);
-  });
-}
-renderTeam();
-
 /* ---------------- Orbit instrument (Three.js, on demand) ---------------- */
 var hero=$('#hero');
 function loadScript(src,ok,fail){var s=document.createElement('script');s.src=src;s.async=true;s.onload=ok;s.onerror=fail||function(){};document.head.appendChild(s)}
@@ -94,7 +54,7 @@ function initOrb(){
   var low=small||cores<=4||saver;
   var run=function(){try{build()}catch(e){/* keep CSS fallback */}};
   if(window.THREE)run();
-  else loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',run);
+  else loadScript('js/vendor/three.r128.min.js',run);
 
   function build(){
     var T=window.THREE;

@@ -10,7 +10,7 @@ root.setAttribute('data-theme',theme);
 var R=1.4,W=Math.sqrt(3)*R,DZ=1.5*R,COLS=36,ROWS=40,TILE=R*0.93,H=10,LIFT=1.15,SIGMA=1.6;
 var canvas=document.getElementById('bg');
 var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<720?1.25:1.5));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
