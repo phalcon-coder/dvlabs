@@ -1,3 +1,7 @@
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 600;font-display:swap;src:url(../fonts/inter-var.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/space-grotesk-var.woff2) format('woff2')}
+/* Orbitron is the wordmark only: subset to the letters of "DarkvoyagerLabs" */
+@font-face{font-family:'Orbitron';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/orbitron-wordmark.woff2) format('woff2')}
 :root{--disp:'Space Grotesk',Inter,system-ui,sans-serif;--bg:#05070b;--ink:#e8ecf7;--mute:rgba(232,236,247,.64);--blue:#0c1430;--lime:#b6ff2a;--acc:#b6ff2a;--onlime:#0a1200;--line:rgba(160,180,255,.17);--g1:rgba(70,100,255,.16);--g2:rgba(255,255,255,.04);--gh:rgba(255,255,255,.3);--gs:rgba(182,255,42,.17);--card:#0a1024;--shade:rgba(2,4,10,.74);color-scheme:dark}
 @media(prefers-color-scheme:light){:root{--bg:#dfe3ea;--ink:#0a0f1f;--mute:rgba(10,15,31,.68);--blue:#c3cde8;--acc:#4a7a00;--line:rgba(20,30,80,.2);--g1:rgba(255,255,255,.72);--g2:rgba(255,255,255,.28);--gh:rgba(255,255,255,.95);--gs:rgba(70,110,0,.15);--card:#eef1f8;--shade:rgba(10,15,31,.55);color-scheme:light}}
 *{box-sizing:border-box;margin:0}
