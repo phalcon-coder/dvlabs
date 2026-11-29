@@ -79,8 +79,9 @@ addEventListener('pointermove',function(e){ndc.set(e.clientX/innerWidth*2-1,-(e.
 document.addEventListener('pointerleave',function(){lastMove=performance.now()-2000;});
 
 var baseV=new THREE.Vector3(0,15,17),look=new THREE.Vector3(0,0,-5);
+var lw0=0,lh0=0,vhEl=document.getElementById('vh');function stableH(){return(vhEl&&vhEl.offsetHeight)||innerHeight}
 function resize(){
- var w=innerWidth,h=innerHeight,a=w/h;renderer.setSize(w,h,false);camera.aspect=a;camera.updateProjectionMatrix();
+ var w=innerWidth,h=stableH();if(w===lw0&&h===lh0)return;lw0=w;lh0=h;var a=w/h;renderer.setSize(w,h,false);camera.aspect=a;camera.updateProjectionMatrix();
  baseV.set(0,15,17);var s=a<1.4?Math.min(1.4/a,2.2):1;baseV.multiplyScalar(s);baseV.z=17*s-(s-1)*5;
 }
 addEventListener('resize',resize);resize();
@@ -125,6 +126,7 @@ history.scrollRestoration='manual';scrollTo(0,0);
 var root=document.documentElement,brand=$('#brand'),logo=$('#brand svg'),word=$('#word'),tag=$('#tag'),nav=$('#nav'),navbg=$('#navbg'),nl=$$('#nav a'),meet=$('#meet'),stage=$('#stage'),proj=$('#projects');
 /* Project data comes from projects.js (loaded before this file) */
 var PR = window.PROJECTS || [];
+var vhEl=$('#vh'),VHc=innerHeight;function setH(){VHc=(vhEl&&vhEl.offsetHeight)||innerHeight}setH();
 var openI=null,hov=null,enter=0,done=false;
 var cards=PR.map(function(q,i){var a=document.createElement('article');a.className='card';a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-label',q.n);
 a.innerHTML='<div class="row"><div class="lg"><img src="'+q.i+'" alt="'+q.n+' logo" class="plogo"></div><div><h3>'+q.n+'</h3><small>'+q.t+'</small></div></div><div class="more"><p class="lede">'+q.d+'</p><ul>'+q.p.map(function(x){return'<li><i data-lucide="check"></i>'+x+'</li>'}).join('')+'</ul><div class="tags">'+q.g.map(function(x){return'<span>'+x+'</span>'}).join('')+'</div></div><button class="x" aria-label="Close"><i data-lucide="x"></i></button>';
@@ -134,7 +136,7 @@ a.querySelector('.x').addEventListener('click',function(e){e.stopPropagation();c
 stage.appendChild(a);return a});
 
 function layout(){
-  var W=innerWidth,H=innerHeight,m=W<720,n=cards.length,mid=(n-1)/2,
+  var W=innerWidth,H=VHc,m=W<720,n=cards.length,mid=(n-1)/2,
       cw=m?190:250,ch=m?270:350,gap=m?42:68;
 
   cards.forEach(function(c,i){
@@ -179,14 +181,14 @@ addEventListener('pointermove',function(e){var g=e.target.closest&&e.target.clos
 var fd=$('#fbd'),ff=$('#fbf'),fs=$('#fbs');$('#fbb').addEventListener('click',function(){fs.textContent='';fd.showModal()});$('#fbx').addEventListener('click',function(){fd.close()});
 fd.addEventListener('click',function(e){if(e.target===fd)fd.close()});
 ff.addEventListener('submit',function(e){e.preventDefault();fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(ff)).toString()}).then(function(r){if(!r.ok)throw 0;fs.textContent='Thanks, feedback sent.';ff.reset();setTimeout(function(){fd.close()},1400)}).catch(function(){fs.textContent='Could not send. Try again later.'})});
-var t0=null,S={a:0,w:0,n:0,g:0},em=40,bw=0,bh=0,tw=0,th=0,nw=0;
-function measure(){em=parseFloat(getComputedStyle(brand).fontSize);bw=brand.offsetWidth;bh=brand.offsetHeight;tw=tag.offsetWidth;th=tag.offsetHeight;nw=nav.offsetWidth}
+var t0=null,S={a:0,w:0,n:0,g:0},em=40,bw=0,bh=0,tw=0,th=0,nw=0,pTop=0,cTop=0,nOff=[];
+function measure(){em=parseFloat(getComputedStyle(brand).fontSize);bw=brand.offsetWidth;bh=brand.offsetHeight;tw=tag.offsetWidth;th=tag.offsetHeight;nw=nav.offsetWidth;setH();pTop=proj.offsetTop;cTop=$('#connect').offsetTop;nOff=nl.map(function(a){return nw/2-(a.offsetLeft+a.offsetWidth/2)})}
 function start(){if(t0!==null)return;measure();t0=performance.now()-(rm?9000:0);brand.style.opacity=1;brand.classList.add('draw')}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(start);setTimeout(start,2000);
 addEventListener('resize',function(){measure();layout()});
 function frame(now){requestAnimationFrame(frame);if(t0===null)return;
 var t=(now-t0)/1000;S.a=eo(cl((t-1.9)/1.2));S.w=eo2(cl((t-2.3)/1.1));S.n=eo2(cl((t-2.6)/1.2));S.g=eo2(cl((t-3.2)/.9));if(t>4.1&&!done){done=true;if(openI===null)root.classList.remove('lock')}
-var W=innerWidth,H=innerHeight,y=scrollY,m=W<640,pe=.7*H,p=eo(cl(y/pe)),lw=em*1.05*632/560,sN=(m?14:21)/em,pad=m?16:28;
+var W=innerWidth,H=VHc,y=scrollY,m=W<640,pe=.7*H,p=eo(cl(y/pe)),lw=em*1.05*632/560,sN=(m?14:21)/em,pad=m?16:28;
 var L={s:.78,x:W/2-lw/2*.78,y:H/2-bh/2*.78},Hh={s:1,x:W/2-bw/2,y:H*.4-bh/2},N={s:sN,x:pad,y:32-bh/2*sN};
 var b={s:lp(L.s,Hh.s,S.a),x:lp(L.x,Hh.x,S.a),y:lp(L.y,Hh.y,S.a)};
 brand.style.transform='translate('+lp(b.x,N.x,p)+'px,'+lp(b.y,N.y,p)+'px) scale('+lp(b.s,N.s,p)+')';
@@ -194,14 +196,14 @@ word.style.clipPath='inset(-20% '+(1-S.w)*100+'% -20% 0)';word.style.transform='
 var ts=lp(1,m?Math.min(1.7,(W-32)/tw):2.4,p),ty=lp(H*.4+bh/2+32+th/2,H*.36,p)-Math.max(0,y-pe)-(1-S.g)*22;
 tag.style.opacity=S.g;tag.style.transform='translate('+(W/2-tw*ts/2)+'px,'+(ty-th*ts/2)+'px) scale('+ts+')';
 nav.style.transform='translateX('+lp((W-nw)/2,W-nw-(m?14:28),p)+'px)';
-nl.forEach(function(a,i){var off=nw/2-(a.offsetLeft+a.offsetWidth/2);a.style.transform='translateX('+off*(1-S.n)+'px)';a.style.opacity=S.n;});
+nl.forEach(function(a,i){var off=nOff[i]||0;a.style.transform='translateX('+off*(1-S.n)+'px)';a.style.opacity=S.n;});
 var pr=cl((y-.5*H)/(.5*H));words.forEach(function(w,i){w.style.opacity=.28+.72*cl(pr*words.length-i)});
-meet.classList.toggle('show',done&&y>.3*H&&y<proj.offsetTop-.4*H&&openI===null);
-var ne=Math.round(cl((H-proj.getBoundingClientRect().top-.1*H)/(.7*H))*50)/50;if(ne!==enter&&openI===null){enter=ne;layout()}
-var mk=y+H*.4,cur=mk>$('#connect').offsetTop?3:mk>proj.offsetTop?1:0;nl.forEach(function(a,i){a.classList.toggle('on',(i===cur))});
+meet.classList.toggle('show',done&&y>.3*H&&y<pTop-.4*H&&openI===null);
+var ne=Math.round(cl((H-(pTop-y)-.1*H)/(.7*H))*50)/50;if(ne!==enter&&openI===null){enter=ne;layout()}
+var mk=y+H*.4,cur=mk>cTop?3:mk>pTop?1:0;nl.forEach(function(a,i){a.classList.toggle('on',(i===cur))});
 /* dim background + sync navbar glass with the SAME threshold */
 var canvasEl=document.getElementById('bg');
-var dimStart=proj.offsetTop+H*.3, dimEnd=dimStart+H*.5;
+var dimStart=pTop+H*.3, dimEnd=dimStart+H*.5;
 var dimT=cl((y-dimStart)/(dimEnd-dimStart));
 canvasEl.style.filter='brightness('+(1-dimT*.45)+')';
 navbg.classList.toggle('glassy',dimT>0.05);
