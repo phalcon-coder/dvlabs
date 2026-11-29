@@ -1,17 +1,21 @@
 :root{--bg:#05070b;--ink:#e8ecf7;--mute:rgba(232,236,247,.64);--blue:#0c1430;--lime:#b6ff2a;--acc:#b6ff2a;--onlime:#0a1200;--line:rgba(160,180,255,.17);--g1:rgba(70,100,255,.16);--g2:rgba(255,255,255,.04);--gh:rgba(255,255,255,.3);--gs:rgba(182,255,42,.17);--card:#0a1024;--shade:rgba(2,4,10,.74);color-scheme:dark}
-@media(prefers-color-scheme:light){:root{--bg:#dfe3ea;--ink:#0a0f1f;--mute:rgba(10,15,31,.68);--blue:#c3cde8;--acc:#4a7a00;--line:rgba(20,30,80,.2);--g1:rgba(255,255,255,.72);--g2:rgba(255,255,255,.28);--gh:rgba(255,255,255,.95);--gs:rgba(70,110,0,.15);--card:#eef1f8;--shade:rgba(10,15,31,.55);color-scheme:only light}}
+@media(prefers-color-scheme:light){:root{--bg:#dfe3ea;--ink:#0a0f1f;--mute:rgba(10,15,31,.68);--blue:#c3cde8;--acc:#4a7a00;--line:rgba(20,30,80,.2);--g1:rgba(255,255,255,.72);--g2:rgba(255,255,255,.28);--gh:rgba(255,255,255,.95);--gs:rgba(70,110,0,.15);--card:#eef1f8;--shade:rgba(10,15,31,.55);color-scheme:light}}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;background:var(--bg)}
+html{scroll-behavior:smooth;background:var(--bg);scrollbar-gutter:stable}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark}}
+#vh{position:fixed;top:0;left:0;width:1px;height:100vh;visibility:hidden;pointer-events:none}
 body{font:400 16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 html.lock,html.lock body{overflow:hidden}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-#bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;transition:filter .6s ease}
+#bg{position:fixed;top:0;left:0;width:100%;height:100vh;display:block;z-index:0;transition:filter .6s ease}
 main,footer{position:relative;z-index:2}
 svg.lucide{width:1.2em;height:1.2em;stroke-width:1.7}
 /* Simple Icons brand logos — invert for dark mode, native for light */
-img.soc{display:block;width:1.2em;height:1.2em;filter:invert(1);transition:filter .3s}
-@media(prefers-color-scheme:light){img.soc{filter:none}}
+img.soc{display:block;width:1.2em;height:1.2em;transition:filter .3s}
+/* YouTube + Instagram keep their real brand colours in both themes; only the black X mark flips to white in dark mode */
+img.soc.mono{filter:invert(1)}
+@media(prefers-color-scheme:light){img.soc.mono{filter:none}}
 svg.soc{width:24px;height:24px;fill:var(--ink)}
 .big img.soc{width:38px;height:38px}
 .small img.soc{width:24px;height:24px}
@@ -58,7 +62,7 @@ h2{font:600 clamp(28px,4vw,44px)/1.1 Orbitron,sans-serif;letter-spacing:.04em}
 .stage.op .dim{opacity:1;pointer-events:auto}.stage.op .phead{opacity:.2}
 /* CENTERED OPEN CARDS */
 .card{position:absolute;left:50%;top:50%;pointer-events:auto;cursor:pointer;padding:16px;border-radius:22px;text-align:left;overflow:hidden;background:radial-gradient(120% 70% at 100% 100%,rgba(255,255,255,.04),transparent 60%),linear-gradient(160deg,#14171e,#0a0c10);border:1px solid var(--line);box-shadow:0 26px 60px -24px rgba(0,0,0,.75);transition:transform .75s cubic-bezier(.2,.8,.2,1),width .75s cubic-bezier(.2,.8,.2,1),height .75s cubic-bezier(.2,.8,.2,1),opacity .6s,border-color .3s;will-change:transform}
-.card:hover{border-color:var(--acc)}.card.open{cursor:default;overflow:auto}
+.card:hover{border-color:var(--acc)}.card.open{cursor:default;overflow:auto;overscroll-behavior:contain}
 @media(prefers-color-scheme:light){.card{background:radial-gradient(120% 70% at 100% 100%,rgba(0,0,0,.03),transparent 60%),linear-gradient(160deg,#f3f4f8,#e2e5ec)}}
 .row{display:flex;align-items:center;gap:12px}
 .lg{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);color:var(--acc);font-size:22px;overflow:hidden}
