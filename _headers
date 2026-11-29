@@ -1,2 +1,18 @@
+# Single source of truth for headers (netlify.toml no longer defines any).
+# Rule of thumb:
+#   - Everything not listed below uses Netlify's default "public, max-age=0, must-revalidate":
+#     the browser checks with the server on every visit (cheap 304 if unchanged), so updates show immediately.
+#   - Only files whose names never change content (fonts, pinned vendor libraries) are cached for a year.
+#   - Never mark images, CSS, JS or HTML "immutable": that is what made old images stick before.
+# The rules below do not overlap, so there are no header conflicts.
+
 /*
-  Cache-Control: public, max-age=0, must-revalidate
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
