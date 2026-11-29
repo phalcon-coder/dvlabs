@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>About | DarkvoyagerLabs</title>
+<meta name="description" content="DarkvoyagerLabs is an independent technology venture focused on developing innovative digital products and exploring the possibilities of technology.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About | DarkvoyagerLabs">
+<meta property="og:description" content="Building Beyond Boundaries. Engineering ideas. Creating possibilities.">
+<meta name="theme-color" content="#05070b">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Animation gate: the page is fully readable without it. If GSAP does not start, the class is removed and everything shows. */
+(function(){var d=document.documentElement;d.classList.add('js');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');
+setTimeout(function(){if(!window.__aboutOK)d.classList.remove('anim')},4500)}})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/about.css?v=1">
+</head>
+<body class="about">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="atmos" aria-hidden="true"><i class="a1"></i><i class="a2"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Header: same brand, nav and mobile menu as the homepage -->
+<a id="brand" href="index.html" aria-label="DarkvoyagerLabs, home"><svg viewBox="196 253 632 560" aria-hidden="true"><path pathLength="1" d="M 826,392 L 785,350 L 371,726 L 241,597 L 198,639 L 369,809 Z"/><path pathLength="1" d="M 333,256 L 608,255 L 690,338 L 690,394 L 610,468 L 610,361 L 577,328 L 414,328 L 413,470 L 335,471 Z"/><path pathLength="1" d="M 690,558 L 690,736 L 615,811 L 411,811 L 490,739 L 586,738 L 610,714 L 611,629 Z"/></svg><span id="word">arkvoyagerLabs</span></a>
+<div id="navbg" aria-hidden="true"></div>
+<nav id="nav" aria-label="Main">
+<a href="index.html"><span>Home</span></a>
+<a href="index.html#projects"><span>Projects</span></a>
+<a href="about.html" class="on" aria-current="page"><span>About</span></a>
+<a href="index.html#connect"><span>Connect</span></a>
+</nav>
+<button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+<span></span><span></span>
+</button>
+<div id="mobileMenu" aria-hidden="true">
+<nav aria-label="Mobile">
+<a href="index.html">Home</a>
+<a href="index.html#projects">Projects</a>
+<a href="about.html" aria-current="page">About</a>
+<a href="index.html#connect">Connect</a>
+</nav>
+</div>
+
+<main id="main">
+
+<!-- 1. HERO -->
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <div class="hero-fx" aria-hidden="true">
+    <div class="hero-fallback"><i></i><i></i><i></i><b></b></div>
+    <canvas id="orb"></canvas>
+  </div>
+  <div class="hero-in">
+    <h1 id="hero-title" class="hero-title" data-hero="title">Building Beyond Boundaries.</h1>
+    <p class="hero-sub" data-hero>Engineering ideas. Creating possibilities.</p>
+    <p class="hero-desc" data-hero>DarkvoyagerLabs is an independent technology venture focused on developing innovative digital products and exploring the possibilities of technology.</p>
+    <div class="hero-cta">
+      <a class="btn" data-hero href="index.html#projects">Explore Our Work <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      <a class="btn-ghost glass" data-hero href="#who">Get to Know Us <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
+    </div>
+  </div>
+  <div class="cue" aria-hidden="true" data-hero><i></i></div>
+</section>
+
+<!-- 2. WHO WE ARE -->
+<section id="who" class="sec who" aria-labelledby="who-title">
+  <div class="who-grid">
+    <div class="who-head">
+      <h2 id="who-title" class="disp" data-split>Where Curiosity Meets Creation.</h2>
+      <div class="orbit-mark" aria-hidden="true">
+        <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="120" cy="120" r="118" opacity=".5"/>
+          <circle cx="120" cy="120" r="84" opacity=".7"/>
+          <circle cx="120" cy="120" r="50"/>
+          <g class="spin"><circle class="dot" cx="120" cy="36" r="4"/></g>
+          <g class="spin rev"><circle class="dot2" cx="120" cy="70" r="2.5"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="who-body">
+      <p class="lead-p" data-fade>DarkvoyagerLabs is a technology-driven venture founded on the belief that innovation begins with curiosity and progresses through execution.</p>
+      <p data-fade>We bring together ideas, technical expertise, and collaborative thinking to develop digital solutions and products with meaningful potential.</p>
+      <p data-fade>Our approach combines experimentation with structured development, allowing us to explore new possibilities while maintaining a commitment to quality.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MISSION & VISION -->
+<section id="mission" class="sec mv" aria-label="Our mission and vision">
+  <div class="mv-grid">
+    <article class="panel panel-mission glass" data-panel>
+      <i class="edge" aria-hidden="true"></i>
+      <div class="panel-top">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="26" r="16"/><circle cx="22" cy="26" r="9"/><circle cx="22" cy="26" r="2"/><path d="M22 26 40 8"/><path d="M33 8h7v7"/></svg>
+        <h2 class="panel-label">Our Mission</h2>
+      </div>
+      <p class="panel-text">To transform promising ideas into practical, accessible, and impactful technological solutions.</p>
+    </article>
+    <article class="panel panel-vision glass" data-panel>
+      <i class="edge" aria-hidden="true"></i>
+      <div class="panel-top">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 24C9 14 16 9 24 9s15 5 21 15c-6 10-13 15-21 15S9 34 3 24Z"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="1.8"/><path d="M24 2v3"/><path d="M24 43v3"/></svg>
+        <h2 class="panel-label">Our Vision</h2>
+      </div>
+      <p class="panel-text">To build an ecosystem of innovative products that contributes meaningfully to the evolving digital world.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 4. APPROACH -->
+<section id="approach" class="sec approach" aria-labelledby="approach-title">
+  <div class="wrap-m">
+    <h2 id="approach-title" class="disp" data-split>From Ideas to Impact.</h2>
+    <ol class="tl" id="tl">
+      <li class="tl-line" aria-hidden="true"><i></i></li>
+      <li class="st">
+        <span class="node" aria-hidden="true"></span>
+        <span class="num">01</span>
+        <h3>Discover</h3>
+        <p>Identify opportunities, understand challenges, and explore possibilities.</p>
+      </li>
+      <li class="st">
+        <span class="node" aria-hidden="true"></span>
+        <span class="num">02</span>
+        <h3>Innovate</h3>
+        <p>Develop concepts through research, creativity, and experimentation.</p>
+      </li>
+      <li class="st">
+        <span class="node" aria-hidden="true"></span>
+        <span class="num">03</span>
+        <h3>Build</h3>
+        <p>Turn ideas into functional products through engineering and collaboration.</p>
+      </li>
+      <li class="st">
+        <span class="node" aria-hidden="true"></span>
+        <span class="num">04</span>
+        <h3>Evolve</h3>
+        <p>Continuously improve through feedback, learning, and iteration.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. PEOPLE -->
+<section id="people" class="sec people" aria-labelledby="people-title">
+  <div class="people-head">
+    <h2 id="people-title" class="disp" data-split>Driven by People. United by Ideas.</h2>
+    <p data-fade>Our work is powered by individuals with different interests, perspectives, and areas of expertise. We believe collaboration enables us to approach challenges from multiple directions and build better solutions.</p>
+  </div>
+  <!-- Profiles are rendered from js/team.js. Until it has entries, the placeholder slots below stay. -->
+  <ul class="team" id="team">
+    <li class="member member-slot">
+      <div class="shot" aria-hidden="true"><svg class="mono" viewBox="196 253 632 560"><path d="M 826,392 L 785,350 L 371,726 L 241,597 L 198,639 L 369,809 Z"/><path d="M 333,256 L 608,255 L 690,338 L 690,394 L 610,468 L 610,361 L 577,328 L 414,328 L 413,470 L 335,471 Z"/><path d="M 690,558 L 690,736 L 615,811 L 411,811 L 490,739 L 586,738 L 610,714 L 611,629 Z"/></svg></div>
+      <div class="meta"><h3>Profile coming soon</h3><p>Role to be announced</p></div>
+    </li>
+    <li class="member member-slot">
+      <div class="shot" aria-hidden="true"><svg class="mono" viewBox="196 253 632 560"><path d="M 826,392 L 785,350 L 371,726 L 241,597 L 198,639 L 369,809 Z"/><path d="M 333,256 L 608,255 L 690,338 L 690,394 L 610,468 L 610,361 L 577,328 L 414,328 L 413,470 L 335,471 Z"/><path d="M 690,558 L 690,736 L 615,811 L 411,811 L 490,739 L 586,738 L 610,714 L 611,629 Z"/></svg></div>
+      <div class="meta"><h3>Profile coming soon</h3><p>Role to be announced</p></div>
+    </li>
+    <li class="member member-join">
+      <div class="meta">
+        <h3>Build with us</h3>
+        <p>Come say hello in our community.</p>
+        <a class="join-link" href="https://discord.com/invite/ymSfafd3Kx" target="_blank" rel="noopener"><span class="u">Join the Discord</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- 6. FINAL CTA -->
+<section id="join" class="join" aria-labelledby="join-title">
+  <div class="join-fx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="join-in">
+    <h2 id="join-title" class="disp" data-split>The Future Is Built, Not Imagined.</h2>
+    <p data-fade>We are continuously exploring new ideas, developing products, and expanding our horizons.</p>
+    <a class="btn btn-xl" data-fade href="index.html#connect">Be Part of the Journey <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer: same as the homepage footer, links pointed at index.html where they target homepage sections -->
+<footer><div class="wrap fg"><div><div class="fl"><img src="logo.svg" alt="" aria-hidden="true"><span>arkvoyagerLabs</span></div><p class="fgp">Explore. Create. Evolve.</p></div>
+<nav class="fn" aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="about.html">About</a><a href="index.html#connect">Contact</a><a href="https://wiki.darkvoyagerlabs.com" target="_blank" rel="noopener">Wiki</a></nav>
+<p class="copy">&copy; 2026 DarkvoyagerLabs. All rights reserved.</p></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="js/team.js?v=1" defer></script>
+<script src="js/about.js?v=1" defer></script>
+</body>
+</html>
