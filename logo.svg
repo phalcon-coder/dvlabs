@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Traced logo</title>
+  <style>path{fill:#e8ecf7}@media(prefers-color-scheme:light){path{fill:#05070b}}</style>
+  <g fill="#000000" fill-rule="nonzero">
+    <!-- Central check-shaped stroke (thinned) -->
+    <path d="M 826,392 L 785,350 L 371,726 L 241,597 L 198,639 L 369,809 Z"/>
+    <!-- Upper angular segment -->
+    <path d="M 333,256 L 608,255 L 690,338 L 690,394 L 610,468 L 610,361 L 577,328 L 414,328 L 413,470 L 335,471 Z"/>
+    <!-- Lower angular segment -->
+    <path d="M 690,558 L 690,736 L 615,811 L 411,811 L 490,739 L 586,738 L 610,714 L 611,629 Z"/>
+  </g>
+</svg>
