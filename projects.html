@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Projects | DarkvoyagerLabs</title>
+<meta name="description" content="What DarkvoyagerLabs is building: products in the lab and ideas on the launchpad.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects | DarkvoyagerLabs">
+<meta property="og:description" content="What We’re Building. Products in the lab and ideas on the launchpad.">
+<meta name="theme-color" content="#05070b">
+<link rel="icon" type="image/svg+xml" href="logo.svg?v=fb703467">
+<link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/orbitron-wordmark.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Animation gate: the page is fully readable without it. If GSAP does not start, the class is removed and everything shows. */
+(function(){var d=document.documentElement;d.classList.add('js');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');
+setTimeout(function(){if(!window.__projOK)d.classList.remove('anim')},4500)}})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=fc581ff7">
+<link rel="stylesheet" href="css/about.css?v=8c215cae">
+<link rel="stylesheet" href="css/projects.css?v=cdaa9f69">
+</head>
+<body class="about projects">
+<a class="skip" href="#main">Skip to content</a>
+<div class="atmos" aria-hidden="true"><i class="a1"></i><i class="a2"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<a id="brand" href="index.html" aria-label="DarkvoyagerLabs, home"><svg viewBox="196 253 632 560" aria-hidden="true"><path pathLength="1" d="M 826,392 L 785,350 L 371,726 L 241,597 L 198,639 L 369,809 Z"/><path pathLength="1" d="M 333,256 L 608,255 L 690,338 L 690,394 L 610,468 L 610,361 L 577,328 L 414,328 L 413,470 L 335,471 Z"/><path pathLength="1" d="M 690,558 L 690,736 L 615,811 L 411,811 L 490,739 L 586,738 L 610,714 L 611,629 Z"/></svg><span id="word">arkvoyagerLabs</span></a>
+<div id="navbg" aria-hidden="true"></div>
+<nav id="nav" aria-label="Main">
+<a href="index.html"><span>Home</span></a>
+<a href="projects.html" class="on" aria-current="page"><span>Projects</span></a>
+<a href="about.html"><span>About</span></a>
+<a href="index.html#connect"><span>Connect</span></a>
+</nav>
+<button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+<span></span><span></span>
+</button>
+<div id="mobileMenu" aria-hidden="true">
+<nav aria-label="Mobile">
+<a href="index.html">Home</a>
+<a href="projects.html" aria-current="page">Projects</a>
+<a href="about.html">About</a>
+<a href="index.html#connect">Connect</a>
+</nav>
+</div>
+
+<main id="main">
+
+<!-- 1. THE LAB SYSTEM -->
+<section class="phero-wrap" aria-labelledby="proj-title">
+  <div class="phero-fx" aria-hidden="true"></div>
+  <div class="phero">
+    <div class="phero-text">
+      <h1 id="proj-title" class="phero-title" data-hero="title">What We’re Building.</h1>
+      <p class="phero-sub" data-hero>From products in the lab to ideas still on the launchpad.</p>
+      <ol class="legend" id="legend" data-hero aria-label="Projects"></ol>
+    </div>
+    <div class="sys" id="sys" data-hero role="group" aria-label="The lab system: each numbered planet is a project">
+      <div class="sys-core" aria-hidden="true"><svg viewBox="196 253 632 560" aria-hidden="true"><path d="M 826,392 L 785,350 L 371,726 L 241,597 L 198,639 L 369,809 Z"/><path d="M 333,256 L 608,255 L 690,338 L 690,394 L 610,468 L 610,361 L 577,328 L 414,328 L 413,470 L 335,471 Z"/><path d="M 690,558 L 690,736 L 615,811 L 411,811 L 490,739 L 586,738 L 610,714 L 611,629 Z"/></svg></div>
+    </div>
+  </div>
+  <div class="cue" aria-hidden="true" data-hero><i></i></div>
+</section>
+
+<!-- 2. CHAPTERS (rendered from js/projects.js, the single source of project data) -->
+<div class="chaps" id="chaps">
+  <nav class="rail" id="rail" aria-label="Project chapters"><i class="rail-line"><b></b></i></nav>
+  <noscript><p class="ns">Our projects are listed on the <a href="index.html">homepage</a>. Enable JavaScript to see this page in full.</p></noscript>
+</div>
+
+<!-- 3. CLOSING -->
+<section id="more" class="join" aria-labelledby="more-title">
+  <div class="join-fx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="join-in">
+    <h2 id="more-title" class="disp" data-split>More Is on the Way.</h2>
+    <p data-fade>Follow along as new projects leave the launchpad.</p>
+    <div class="more-cta" data-fade>
+      <a class="btn btn-xl" href="index.html#connect">Follow the Journey <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      <a class="btn-ghost glass" href="about.html#team">Meet the team</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap fg"><div><div class="fl"><img src="logo.svg?v=fb703467" alt="" aria-hidden="true"><span>arkvoyagerLabs</span></div><p class="fgp">Explore. Create. Evolve.</p></div>
+<nav class="fn" aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="about.html">About</a><a href="index.html#connect">Contact</a><a href="https://wiki.darkvoyagerlabs.com" target="_blank" rel="noopener">Wiki</a></nav>
+<p class="copy">&copy; 2026 DarkvoyagerLabs. All rights reserved.</p></div></footer>
+
+<script src="js/projects.js?v=36463336" defer></script>
+<script src="js/vendor/gsap.3.12.5.min.js?v=2d26f4c0" defer></script>
+<script src="js/vendor/ScrollTrigger.3.12.5.min.js?v=489bcf6d" defer></script>
+<script src="js/projects-page.js?v=33861bc2" defer></script>
+</body>
+</html>

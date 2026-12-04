@@ -8,5 +8,5 @@
   "theme_color": "#05070a",
   "background_color": "#05070a",
   "display": "standalone",
-  "start_url": "/"
+  "start_url": "./"
 }

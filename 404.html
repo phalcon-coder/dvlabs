@@ -3,26 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Base detector: this page is served at whatever URL was missing (even /repo/nope/deep), so find the site root first.
+   On github.io project sites the root is /<repo>/; on Netlify or a custom domain it is /. */
+(function(){var p=location.pathname.split('/'),c=[];if(/github\.io$/.test(location.hostname)&&p[1])c.push('/'+p[1]+'/');c.push('/');
+for(var i=0;i<c.length;i++){try{var x=new XMLHttpRequest();x.open('HEAD',c[i]+'logo.svg',false);x.send();if(x.status===200){document.write('<base href="'+c[i]+'">');return}}catch(e){}}
+document.write('<base href="/">')})();
+</script>
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>Page not found | DarkvoyagerLabs</title>
 <meta name="description" content="This page does not exist or has moved.">
 <meta name="theme-color" content="#05070b">
-<link rel="icon" type="image/svg+xml" href="/logo.svg?v=fb703467">
-<link rel="preload" href="/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/orbitron-wordmark.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=1bdfe568">
-<link rel="stylesheet" href="/css/about.css?v=5b6cdf36">
+<link rel="icon" type="image/svg+xml" href="logo.svg?v=fb703467">
+<link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/orbitron-wordmark.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=fc581ff7">
+<link rel="stylesheet" href="css/about.css?v=8c215cae">
 <style>
-/* 404 only. Root-absolute asset paths: Netlify serves this page at whatever URL was missing. */
+/* 404 only. Asset paths are relative to the <base> set by the detector above. */
 .nf{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:120px 24px 80px;text-align:center;isolation:isolate;overflow:hidden}
 .nf-fx{position:absolute;inset:0;z-index:-1;background:radial-gradient(48% 56% at 50% 40%,var(--glow1),transparent 72%)}
 .nf-orbit{width:min(78vw,420px);margin:0 auto;color:var(--edge2);overflow:visible;display:block}
 .nf-orbit *{fill:none}
 .nf-orbit .r{stroke:currentColor;stroke-width:1}
 .nf-orbit .trail{stroke:var(--acc);stroke-width:1;stroke-dasharray:3 7;opacity:.6}
-.nf-orbit .lost{fill:var(--acc);stroke:none;animation:drift 9s ease-in-out infinite alternate}
+.nf-orbit .lost{fill:var(--acc);stroke:var(--acg);stroke-width:.8;animation:drift 9s ease-in-out infinite alternate}
 .nf-orbit .core{fill:var(--sig);stroke:none;opacity:.9}
 @keyframes drift{from{transform:translate(0,0)}to{transform:translate(10px,-8px)}}
 .nf-code{margin-top:-34px;font:600 clamp(96px,22vw,220px)/.9 var(--disp);letter-spacing:-.06em;background:linear-gradient(180deg,var(--ink) 30%,transparent 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9}
@@ -37,26 +44,25 @@
 </style>
 </head>
 <body class="about">
-<a class="skip" href="#main">Skip to content</a>
 <div class="atmos" aria-hidden="true"><i class="a1"></i><i class="a2"></i></div>
 <div class="grain" aria-hidden="true"></div>
-<a id="brand" href="/" aria-label="DarkvoyagerLabs, home"><svg viewBox="196 253 632 560" aria-hidden="true"><path pathLength="1" d="M 826,392 L 785,350 L 371,726 L 241,597 L 198,639 L 369,809 Z"/><path pathLength="1" d="M 333,256 L 608,255 L 690,338 L 690,394 L 610,468 L 610,361 L 577,328 L 414,328 L 413,470 L 335,471 Z"/><path pathLength="1" d="M 690,558 L 690,736 L 615,811 L 411,811 L 490,739 L 586,738 L 610,714 L 611,629 Z"/></svg><span id="word">arkvoyagerLabs</span></a>
+<a id="brand" href="./" aria-label="DarkvoyagerLabs, home"><svg viewBox="196 253 632 560" aria-hidden="true"><path pathLength="1" d="M 826,392 L 785,350 L 371,726 L 241,597 L 198,639 L 369,809 Z"/><path pathLength="1" d="M 333,256 L 608,255 L 690,338 L 690,394 L 610,468 L 610,361 L 577,328 L 414,328 L 413,470 L 335,471 Z"/><path pathLength="1" d="M 690,558 L 690,736 L 615,811 L 411,811 L 490,739 L 586,738 L 610,714 L 611,629 Z"/></svg><span id="word">arkvoyagerLabs</span></a>
 <div id="navbg" aria-hidden="true"></div>
 <nav id="nav" aria-label="Main">
-<a href="/"><span>Home</span></a>
-<a href="/projects.html"><span>Projects</span></a>
-<a href="/about.html"><span>About</span></a>
-<a href="/index.html#connect"><span>Connect</span></a>
+<a href="./"><span>Home</span></a>
+<a href="projects.html"><span>Projects</span></a>
+<a href="about.html"><span>About</span></a>
+<a href="index.html#connect"><span>Connect</span></a>
 </nav>
 <button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
 <span></span><span></span>
 </button>
 <div id="mobileMenu" aria-hidden="true">
 <nav aria-label="Mobile">
-<a href="/">Home</a>
-<a href="/projects.html">Projects</a>
-<a href="/about.html">About</a>
-<a href="/index.html#connect">Connect</a>
+<a href="./">Home</a>
+<a href="projects.html">Projects</a>
+<a href="about.html">About</a>
+<a href="index.html#connect">Connect</a>
 </nav>
 </div>
 
@@ -68,22 +74,22 @@
 <h1>This page drifted off course.</h1>
 <p>The page you are looking for does not exist, or it has moved. Let's get you back to somewhere that does.</p>
 <div class="nf-cta">
-<a class="btn" href="/">Back to home <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-<a class="btn-ghost glass" href="/about.html#team">Meet the team</a>
+<a class="btn" href="./">Back to home <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+<a class="btn-ghost glass" href="about.html#team">Meet the team</a>
 </div>
 </div>
 </main>
 <footer><div class="wrap fg"><div><div class="fl"><img src="logo.svg?v=fb703467" alt="" aria-hidden="true"><span>arkvoyagerLabs</span></div><p class="fgp">Explore. Create. Evolve.</p></div>
-<nav class="fn" aria-label="Footer"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a><a href="/about.html">About</a><a href="/index.html#connect">Contact</a><a href="https://wiki.darkvoyagerlabs.com" target="_blank" rel="noopener">Wiki</a></nav>
+<nav class="fn" aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="about.html">About</a><a href="index.html#connect">Contact</a><a href="https://wiki.darkvoyagerlabs.com" target="_blank" rel="noopener">Wiki</a></nav>
 <p class="copy">&copy; 2026 DarkvoyagerLabs. All rights reserved.</p></div></footer>
 <script>
 (function(){
 var navbg=document.getElementById('navbg');
 function s(){navbg.classList.toggle('glassy',scrollY>24)}addEventListener('scroll',s,{passive:true});s();
 var b=document.getElementById('burger'),m=document.getElementById('mobileMenu');
-function t(f){var o=f!=null?f:!b.classList.contains('open');b.classList.toggle('open',o);m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');m.setAttribute('aria-hidden',!o)}
+function t(f){var o=f!=null?f:!b.classList.contains('open');b.classList.toggle('open',o);m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');m.setAttribute('aria-hidden',!o);document.documentElement.classList.toggle('menu-lock',o)}
 b.addEventListener('click',function(){t()});m.addEventListener('click',function(e){if(e.target===m||e.target.closest('a'))t(false)});
-addEventListener('keydown',function(e){if(e.key==='Escape')t(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape')t(false)});addEventListener('resize',function(){if(innerWidth>640)t(false)});
 })();
 </script>
 </body>
