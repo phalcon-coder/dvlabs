@@ -9,8 +9,8 @@
   --disp:'Space Grotesk',Inter,system-ui,sans-serif;
   --sig:#5b7bff;
   --night:#0c1430;
-  --glow1:rgba(54,86,255,.30);
-  --glow2:rgba(38,64,190,.22);
+  --glow1:rgba(54,86,255,.19);
+  --glow2:rgba(38,64,190,.15);
   --edge:rgba(160,180,255,.14);
   --edge2:rgba(160,180,255,.30);
   --panel:rgba(12,20,48,.5);
@@ -20,9 +20,9 @@
 }
 @media(prefers-color-scheme:light){
   :root{
-    --bg:#f1f6f8;--ink:#08121c;--mute:rgba(8,18,28,.68);--blue:#cdeef2;--night:#cdeef2;
-    --sig:#139cb5;--glow1:rgba(40,200,222,.30);--glow2:rgba(120,222,236,.34);
-    --edge:rgba(8,40,60,.13);--edge2:rgba(8,40,60,.28);--line:rgba(8,40,60,.16);
+    --night:#bfeaf2;
+    --sig:#139cb5;--glow1:rgba(40,200,222,.12);--glow2:rgba(120,222,236,.12);
+    --edge:rgba(8,40,60,.13);--edge2:rgba(8,40,60,.28);
     --panel:rgba(255,255,255,.6);
     --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     --grain-o:.07;
@@ -43,12 +43,8 @@ body.about{background:var(--bg);color:var(--ink)}
 .about #brand path{fill-opacity:1;stroke-opacity:0;stroke-dashoffset:0}
 .anim #brand path{fill-opacity:0;stroke-opacity:1;stroke-dashoffset:1}
 @media(max-width:640px){.about #brand{left:16px;font-size:14px}}
-/* Light-mode mobile menu: the homepage overlay is dark in both themes, which hides dark text */
-@media(prefers-color-scheme:light){
-  #mobileMenu{background:rgba(241,246,248,.78)}
-  #mobileMenu nav{background:rgba(255,255,255,.7)}
-  #burger{background:rgba(255,255,255,.6)}
-}
+/* Mobile menu colours come from the shared tokens in style.css, so light/dark need no overrides here */
+@media(prefers-color-scheme:light){#burger{background:rgba(255,255,255,.6)}}
 
 /* ---------- Atmosphere ---------- */
 .atmos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -107,7 +103,7 @@ svg.ar{width:1.2em;height:1.2em;flex:none}
 .orbit-mark{width:min(260px,62%);margin-top:clamp(36px,6vh,64px);color:var(--edge2)}
 .orbit-mark svg{display:block;width:100%;height:auto;overflow:visible}
 .orbit-mark circle{fill:none}
-.orbit-mark .dot{fill:var(--acc);stroke:none}
+.orbit-mark .dot{fill:var(--acc);stroke:var(--acg);stroke-width:.6}
 .orbit-mark .dot2{fill:var(--sig);stroke:none}
 .orbit-mark .spin{transform-origin:120px 120px;animation:spin 38s linear infinite}
 .orbit-mark .spin.rev{animation-duration:26s;animation-direction:reverse}
@@ -129,7 +125,7 @@ svg.ar{width:1.2em;height:1.2em;flex:none}
 }
 .panel-vision{margin-top:clamp(40px,8vw,120px)}
 .panel-top{display:flex;align-items:center;gap:14px}
-.ico{width:44px;height:44px;flex:none;color:var(--acc)}
+.ico{width:44px;height:44px;flex:none;color:var(--acg)}
 .ico *{fill:none}
 .panel-label{font:500 16px/1 Inter,sans-serif;letter-spacing:.01em;color:var(--mute)}
 .panel-text{max-width:20ch;font:500 clamp(26px,3vw,44px)/1.14 var(--disp);letter-spacing:-.035em;text-wrap:balance}
@@ -151,7 +147,7 @@ svg.ar{width:1.2em;height:1.2em;flex:none}
 .st p{margin-top:14px;max-width:28ch;color:var(--mute);font-size:15px;line-height:1.65}
 .anim .st .num,.anim .st h3,.anim .st p{opacity:.26;transition:opacity .9s .15s}
 .anim .st.on .num,.anim .st.on h3,.anim .st.on p{opacity:1}
-.st.on .node{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 7px var(--gs)}
+.st.on .node{background:var(--acc);border-color:var(--acg);box-shadow:0 0 0 7px var(--gs)}
 
 /* ---------- 5. People ---------- */
 .people-head{display:grid;grid-template-columns:1fr minmax(280px,420px);gap:clamp(28px,6vw,96px);align-items:end;width:min(1240px,100% - 48px);margin:0 auto clamp(48px,9vh,88px)}
