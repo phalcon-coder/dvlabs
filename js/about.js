@@ -27,11 +27,13 @@ function toggleMenu(force){
   burger.setAttribute('aria-expanded',open?'true':'false');
   burger.setAttribute('aria-label',open?'Close menu':'Open menu');
   menu.setAttribute('aria-hidden',open?'false':'true');
+  root.classList.toggle('menu-lock',open);
 }
 burger.addEventListener('click',function(){toggleMenu()});
 $$('a',menu).forEach(function(a){a.addEventListener('click',function(){toggleMenu(false)})});
 menu.addEventListener('click',function(e){if(e.target===menu)toggleMenu(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape')toggleMenu(false)});
+addEventListener('resize',function(){if(innerWidth>640)toggleMenu(false)});
 
 /* soft pointer glow on glass surfaces (same behaviour as the homepage) */
 addEventListener('pointermove',function(e){
@@ -67,7 +69,7 @@ function initOrb(){
     /* palettes: dark = additive light on black, light = ink lines on white/cyan */
     var PAL={
       dark :{line:0x9db4ff,line2:0x6a86ff,node:0xdfe8ff,pale:0xcfdaff,lime:0xb6ff2a,glow:0x3f63ff,add:true, a1:.55,a2:.3,aN:.9,aP:.7,aG:.5,fres:0x6a86ff,fa:1.0},
-      light:{line:0x0b5f78,line2:0x139cb5,node:0x0a4f63,pale:0x0b5f78,lime:0x6faa00,glow:0x39c6dc,add:false,a1:.5,a2:.28,aN:.85,aP:.55,aG:.4,fres:0x139cb5,fa:.55}
+      light:{line:0x0b5f78,line2:0x139cb5,node:0x0a4f63,pale:0x0b5f78,lime:0xb6ff2a,glow:0x39c6dc,add:false,a1:.5,a2:.28,aN:.85,aP:.55,aG:.4,fres:0x139cb5,fa:.55}
     };
     var mats=[],blendable=[];
     function lineMat(){var m=new T.LineBasicMaterial({transparent:true,depthWrite:false});mats.push(m);blendable.push(m);return m}
