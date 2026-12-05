@@ -188,31 +188,39 @@ svg.ar{width:1.2em;height:1.2em;flex:none}
 .people-head .disp{font-size:clamp(34px,4.6vw,68px);max-width:15ch}
 .people-head p{color:var(--mute);font-size:clamp(15px,1.25vw,17px);line-height:1.7}
 .team{list-style:none;padding:0;margin:0 auto;width:min(1240px,100% - 48px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
-.member{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;border:1px solid var(--edge);background:var(--panel);transition:border-color .5s,transform .8s var(--ease)}
-.member:hover{border-color:var(--edge2);transform:translateY(-4px)}
-.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(80% 60% at 28% 18%,rgba(80,110,255,.3),transparent 70%),linear-gradient(180deg,var(--night),var(--bg))}
-.shot::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,var(--bg));opacity:.7;pointer-events:none}
-.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.member:hover .shot img{transform:scale(1.04)}
-.shot .ini{position:absolute;inset:0;display:grid;place-items:center;font:600 clamp(56px,7vw,104px)/1 var(--disp);letter-spacing:-.05em;color:var(--ink);opacity:.2}
+/* Lab-pass cards: logo in a circle by default, real photo (img/<name>.jpg) fades over it when it exists */
+@keyframes tspin{to{transform:rotate(360deg)}}
+.member{--av:128px;--rx:0deg;--ry:0deg;--ty:0px;--mx:50%;--my:28%;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;padding:36px 24px 6px;border-radius:24px;border:1px solid var(--edge);background:var(--panel);transform:perspective(900px) translateY(var(--ty)) rotateX(var(--rx)) rotateY(var(--ry));transition:border-color .5s,transform .6s var(--ease)}
+.member:hover{--ty:-4px;border-color:var(--edge2)}
+.member::before{content:"";position:absolute;top:14px;left:50%;width:44px;height:6px;margin-left:-22px;border-radius:6px;background:var(--edge2)}
+.member::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--mx) var(--my),var(--gs),transparent 62%);opacity:0;transition:opacity .5s}
+.member:hover::after{opacity:1}
+.team.lead .member{--av:152px}
+.shot{position:relative;width:calc(var(--av) + 30px);aspect-ratio:1;display:grid;place-items:center;flex:none}
+.shot::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed var(--edge2);background:radial-gradient(circle at 50% 0,var(--acc) 0 3.5px,transparent 4.5px);animation:tspin 28s linear infinite}
+.av{position:relative;width:var(--av);aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:1px solid var(--edge2);background:radial-gradient(closest-side,var(--glow1),transparent),var(--panel)}
+.av .lg{width:44%;height:auto;opacity:.92}
+.av .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;transition:transform 1.2s var(--ease)}
+.member:hover .av .ph{transform:scale(1.06)}
 .grp{width:min(1240px,100% - 48px);margin:clamp(40px,7vh,72px) auto 18px;padding-top:18px;border-top:1px solid var(--line);font:500 15px/1 Inter,sans-serif;color:var(--mute)}
 .grp:first-of-type{margin-top:0}
 .team+.grp{margin-top:clamp(48px,8vh,88px)}
 .team.lead{grid-template-columns:repeat(2,1fr)}
-.team.lead .shot{aspect-ratio:16/8}
 .meta .note{margin-top:4px;color:var(--ink);opacity:.8}
-.mail{display:inline-flex;align-items:center;gap:8px;margin-top:16px;max-width:100%;font-size:14px;color:var(--mute);transition:color .3s;overflow-wrap:anywhere}
+.mail{display:inline-flex;align-items:center;gap:8px;margin-top:16px;max-width:100%;font-size:14px;color:var(--mute);overflow-wrap:anywhere;transform:translate(var(--mgx,0px),var(--mgy,0px));transition:color .3s,transform .4s var(--ease)}
 .mail:hover{color:var(--ink)}
 .mail svg{width:16px;height:16px;flex:none}
 .mail svg *{fill:none}
 .join-mail{font-size:15px}
 .join-mail a{color:var(--ink);font-weight:500}
-.meta{padding:20px 24px 26px}
+.meta{padding:18px 4px 26px}
+.meta h3{min-height:1.2em}
 .meta h3{font:600 clamp(18px,1.6vw,22px)/1.2 var(--disp);letter-spacing:-.02em}
 .meta p{margin-top:6px;color:var(--mute);font-size:14px}
 .meta .links{display:flex;gap:16px;margin-top:14px;font-size:14px}
 .meta .links a{color:var(--mute);position:relative}.meta .links a:hover{color:var(--ink)}
-.member-join{justify-content:flex-end;border-style:dashed;background:transparent;min-height:220px}
+.member-join{justify-content:flex-end;align-items:stretch;text-align:left;padding:0;border-style:dashed;background:transparent;min-height:220px;transform:none}
+.member-join::before,.member-join::after{display:none}
 .member-join .meta{padding:28px 28px 30px}
 .member-join h3{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.035em}
 .join-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:500;font-size:15px;color:var(--ink)}
@@ -258,7 +266,7 @@ svg.ar{width:1.2em;height:1.2em;flex:none}
   .cue{display:none}
   .hero-cta .btn,.hero-cta .btn-ghost{flex:1 1 100%;justify-content:center}
   .team,.team.lead{grid-template-columns:1fr}
-  .shot,.team.lead .shot{aspect-ratio:16/9}
+  .member,.team.lead .member{--av:112px}
   .panel-text{font-size:clamp(24px,7vw,32px)}
   .btn-xl{padding:20px 30px;font-size:16px}
 }
@@ -274,4 +282,7 @@ svg.ar{width:1.2em;height:1.2em;flex:none}
   .cue i{transform:translateY(20px)}
   .panel,.member,.btn,.btn-ghost{transition:none}
   #orb{transition:none}
-}
+  .shot::before{animation:none}
+  .member,.member:hover{transform:none}
+  .mail{transform:none}
+         }
