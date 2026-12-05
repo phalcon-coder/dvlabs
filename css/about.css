@@ -129,6 +129,40 @@ svg.ar{width:1.2em;height:1.2em;flex:none}
 .ico *{fill:none}
 .panel-label{font:500 16px/1 Inter,sans-serif;letter-spacing:.01em;color:var(--mute)}
 .panel-text{max-width:20ch;font:500 clamp(26px,3vw,44px)/1.14 var(--disp);letter-spacing:-.035em;text-wrap:balance}
+
+/* Supporting copy under the Mission/Vision lead line */
+.panel-smalltext{
+  margin-top:.65em;
+  font-size:clamp(.9rem,.35vw + .82rem,1.05rem);
+  line-height:1.6;
+  font-weight:400;
+  color:var(--txt-2,rgba(255,255,255,.68));
+  opacity:.9;
+  letter-spacing:.01em;
+}
+
+/* Keep the lead line visually dominant above it */
+.panel-mission .panel-text:first-of-type,
+.panel-vision .panel-text:first-of-type{
+  font-weight:600;
+  color:var(--txt-1,#fff);
+  margin-bottom:0;
+}
+
+/* Panel-text after the lead should not double up spacing */
+.panel-smalltext + .panel-text,
+.panel-text + .panel-smalltext{
+  margin-top:.5em;
+}
+
+/* Small screens: keep the hierarchy readable */
+@media (max-width:640px){
+  .panel-smalltext{
+    font-size:.9rem;
+    line-height:1.55;
+  }
+}
+
 .panel-vision .panel-text{max-width:20ch;font-size:clamp(24px,2.6vw,38px)}
 .edge{position:absolute;left:28px;right:28px;top:0;height:1px;background:linear-gradient(90deg,transparent 0,var(--acc) 50%,transparent 100%);background-size:220% 100%;opacity:.7;animation:edge 8s linear infinite;pointer-events:none}
 .panel-vision .edge{top:auto;bottom:0;animation-delay:-4s;animation-direction:reverse}
