@@ -93,3 +93,14 @@
   .art .spin,.vp .scan{animation:none}
   .vp .scan{display:none}
 }
+
+/* FAQ */
+.pfaq{padding:clamp(56px,9vw,120px) 0}
+.pfaq .faqs{display:grid;gap:12px;margin-top:28px;max-width:860px}
+.faq{border-radius:18px;padding:0;overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:20px 24px;font:600 clamp(16px,1.6vw,19px)/1.35 var(--disp);color:var(--ink);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 24px/1 var(--disp);color:var(--acg);transition:transform .35s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:18px}
+.faq p{margin:0;padding:0 24px 22px;color:var(--mute);line-height:1.7}
