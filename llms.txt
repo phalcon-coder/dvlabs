@@ -1,0 +1,35 @@
+# DarkvoyagerLabs
+
+> DarkvoyagerLabs is a young technology startup that builds SaaS products to solve everyday problems through tech. Tagline: "Explore. Create. Evolve." Website: https://darkvoyagerlabs.com
+
+Its first and biggest project is Mutare (also written "Mutare app" or "Mutare by DarkvoyagerLabs"), a study and focus app for students. Not to be confused with the city of Mutare in Zimbabwe.
+
+## Mutare, the student study app
+
+Mutare is a student-focused productivity and learning platform that combines distraction control, structured study sessions, intelligent revision and interactive learning in one place. Status: coming soon.
+
+Features:
+- Distraction control: block distracting apps and websites during study sessions
+- Focused study: structured Pomodoro sessions
+- Distraction-free learning (premium): search and watch educational YouTube videos without recommendation feeds
+- Intelligent revision: chapter notes, important formulas, practice questions, previous-year questions and chapter tests
+- Adaptive learning: practice questions recommended to match the student's current level
+- Interactive learning (mostly premium): educational games and simulations
+- Compete and connect: friends' progress, leaderboards and achievements
+- Rewards and progression: coins, badges, items and levels
+
+## Pages
+
+- [Mutare, the student study app](https://darkvoyagerlabs.com/projects.html): features and FAQ
+- [About DarkvoyagerLabs](https://darkvoyagerlabs.com/about.html): mission, approach and team
+- [Wiki](https://wiki.darkvoyagerlabs.com): guides and documentation
+- [Try Mutare](https://mutare.darkvoyagerlabs.com)
+
+## Team
+
+- Adib Alam, Founder & CEO
+- Lucky Bera, Co-founder & CBO
+
+## Contact
+
+connect@darkvoyagerlabs.com
