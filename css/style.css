@@ -163,6 +163,13 @@ html.menu-lock .about #brand{z-index:58}
   #mobileMenu{display:block}
   #meet{padding:13px 20px 13px 16px;font-size:14px}
   .big a{min-height:150px}
+   #home{height:165vh}
+  #lead{top:115vh;gap:32px}
+  #projects{height:145vh;margin-top:-90px!important}
+  .phead{top:11vh}
+  #connect{padding:8vh 0 6vh}
+  .grid{margin-top:28px}
+  footer{margin-top:2vh}
 }
 /* Card link */
 .explore{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:13px 24px;border-radius:999px;background:var(--lime);color:var(--onlime);font:600 15px Inter,sans-serif;transition:transform .4s,box-shadow .4s}
