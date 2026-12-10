@@ -136,7 +136,7 @@ svg.ar{width:1.2em;height:1.2em;flex:none}
   font-size:clamp(.9rem,.35vw + .82rem,1.05rem);
   line-height:1.6;
   font-weight:400;
-  color:var(--txt-2,rgba(255,255,255,.68));
+  color:var(--mute);
   opacity:.9;
   letter-spacing:.01em;
 }
@@ -145,7 +145,7 @@ svg.ar{width:1.2em;height:1.2em;flex:none}
 .panel-mission .panel-text:first-of-type,
 .panel-vision .panel-text:first-of-type{
   font-weight:600;
-  color:var(--txt-1,#fff);
+  color:var(--ink);
   margin-bottom:0;
 }
 
