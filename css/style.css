@@ -1,7 +1,7 @@
-@font-face{font-family:'Inter';font-style:normal;font-weight:300 600;font-display:swap;src:url(../fonts/inter-var.woff2) format('woff2')}
-@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/space-grotesk-var.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 600;font-display:swap;src:url(../fonts/inter-var.woff2?v=f11d729b) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/space-grotesk-var.woff2?v=c0781ea2) format('woff2')}
 /* Orbitron is the wordmark only: subset to the letters of "DarkvoyagerLabs" */
-@font-face{font-family:'Orbitron';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/orbitron-wordmark.woff2) format('woff2')}
+@font-face{font-family:'Orbitron';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/orbitron-wordmark.woff2?v=636050bf) format('woff2')}
 :root{--disp:'Space Grotesk',Inter,system-ui,sans-serif;--bg:#05070b;--ink:#e8ecf7;--mute:rgba(232,236,247,.64);--blue:#0c1430;--lime:#b6ff2a;--acc:#b6ff2a;--acg:#b6ff2a;--onlime:#0a1200;--line:rgba(160,180,255,.17);--g1:rgba(70,100,255,.16);--g2:rgba(255,255,255,.04);--gh:rgba(255,255,255,.3);--gs:rgba(182,255,42,.17);--card:#0a1024;--shade:rgba(2,4,10,.74);color-scheme:dark}
 @media(prefers-color-scheme:light){:root{--bg:#f2f8fb;--ink:#08121c;--mute:rgba(8,18,28,.68);--blue:#bfeaf2;--acc:#b6ff2a;--acg:#08121c;--line:rgba(8,40,60,.18);--g1:rgba(255,255,255,.72);--g2:rgba(255,255,255,.28);--gh:rgba(255,255,255,.95);--gs:rgba(182,255,42,.45);--card:#f6fbfd;--shade:rgba(8,18,28,.5);color-scheme:light}}
 *{box-sizing:border-box;margin:0}
