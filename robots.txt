@@ -2,7 +2,7 @@
 User-agent: *
 Allow: /
 
-# AI search and assistant crawlers (explicitly welcome so Mutare can be found and cited)
+# AI search and assistant crawlers (explicitly welcome so Riodart can be found and cited)
 User-agent: GPTBot
 Allow: /
 User-agent: OAI-SearchBot

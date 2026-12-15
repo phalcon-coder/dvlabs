@@ -2,11 +2,11 @@
 
 > DarkvoyagerLabs is a young technology startup that builds SaaS products to solve everyday problems through tech. Tagline: "Explore. Create. Evolve." Website: https://darkvoyagerlabs.com
 
-Its first and biggest project is Mutare (also written "Mutare app" or "Mutare by DarkvoyagerLabs"), a study and focus app for students. Not to be confused with the city of Mutare in Zimbabwe.
+Its first and biggest project is Riodart (also written "Riodart app" or "Riodart by DarkvoyagerLabs"), a focus and learning platform.
 
-## Mutare, the student study app
+## Riodart, the focus and learning platform
 
-Mutare is a student-focused productivity and learning platform that combines distraction control, structured study sessions, intelligent revision and interactive learning in one place. Status: coming soon.
+Riodart is a focus and learning platform that combines distraction control, structured study sessions, intelligent revision and interactive learning in one place. Status: coming soon.
 
 Features:
 - Distraction control: block distracting apps and websites during study sessions
@@ -20,10 +20,9 @@ Features:
 
 ## Pages
 
-- [Mutare, the student study app](https://darkvoyagerlabs.com/projects.html): features and FAQ
+- [Riodart, the focus and learning platform](https://darkvoyagerlabs.com/projects.html): features and FAQ
 - [About DarkvoyagerLabs](https://darkvoyagerlabs.com/about.html): mission, approach and team
 - [Wiki](https://wiki.darkvoyagerlabs.com): guides and documentation
-- [Try Mutare](https://mutare.darkvoyagerlabs.com)
 
 ## Team
 
