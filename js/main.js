@@ -174,7 +174,7 @@ function layout(){
 }
 function openCard(i){openI=i;hov=null;enter=1;stage.classList.add('op');cards[i].classList.add('open');root.classList.add('lock');layout()}
 function closeCard(){if(openI===null)return;cards[openI].classList.remove('open');openI=null;stage.classList.remove('op');if(done)root.classList.remove('lock');layout()}
-$('#dim').addEventListener('click',closeCard);addEventListener('keydown',function(e){if(e.key==='Escape')closeCard()});
+var dm=$('#dim');if(dm)dm.addEventListener('click',closeCard);addEventListener('keydown',function(e){if(e.key==='Escape')closeCard()});
 var lt=$('#ltxt');lt.innerHTML=lt.textContent.split(' ').map(function(w){return'<span>'+w+'</span>'}).join(' ');var words=$$('#ltxt span');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});$$('.rv').forEach(function(el){io.observe(el)});
 addEventListener('pointermove',function(e){var g=e.target.closest&&e.target.closest('.glass');if(g){var r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}});

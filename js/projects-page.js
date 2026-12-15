@@ -1,5 +1,5 @@
 /* ============================================================
-   DarkvoyagerLabs: Mutare page
+   DarkvoyagerLabs: Riodart page
    - Static content in projects.html. This file only handles the header, mobile menu and motion.
    - GSAP + ScrollTrigger for motion. Native scrolling only. Everything is readable without them.
    ============================================================ */
@@ -80,7 +80,7 @@ $$('[data-fade]').forEach(function(x){
   gsap.set(x,{opacity:0,y:16,visibility:'visible'});
   ScrollTrigger.create({trigger:x,start:'top 92%',once:true,onEnter:function(){gsap.to(x,{opacity:1,y:0,duration:1.1,ease:'power3.out',clearProps:'transform,opacity'})}});
 });
-gsap.fromTo('.vp .art',{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:'.phero-wrap',start:'top top',end:'bottom top',scrub:true}});
+
 gsap.to('.atmos .a1',{y:-180,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.8}});
 gsap.to('.atmos .a2',{y:140,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.8}});
 gsap.fromTo('.join-fx',{scale:.88},{scale:1.04,ease:'none',scrollTrigger:{trigger:'#more',start:'top bottom',end:'bottom bottom',scrub:true}});
@@ -89,3 +89,7 @@ gsap.fromTo('.join-fx',{scale:.88},{scale:1.04,ease:'none',scrollTrigger:{trigge
 addEventListener('load',function(){ScrollTrigger.refresh()});
 window.__projOK=true;
 })();
+/* Riodart story: light up the ring that matches the section in view (works without GSAP) */
+(function(){var g=document.querySelector('.rd-grid');if(!g||!window.IntersectionObserver)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)g.setAttribute('data-on',e.target.getAttribute('data-k'))})},{rootMargin:'-45% 0px -45% 0px'});
+[].forEach.call(g.querySelectorAll('.rd-p'),function(p){io.observe(p)})})();
